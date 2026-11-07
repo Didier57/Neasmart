@@ -1,6 +1,6 @@
 # Nea Smart pour Home Assistant
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
+[![Marketplace](https://img.shields.io/badge/Marketplace-Integration-orange.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![GitHub release](https://img.shields.io/github/v/release/Didier57/Neasmart)](https://github.com/Didier57/Neasmart/releases)
 [![License](https://img.shields.io/github/license/Didier57/Neasmart)](LICENSE)
 [![Validate](https://github.com/Didier57/Neasmart/actions/workflows/validate.yml/badge.svg)](https://github.com/Didier57/Neasmart/actions/workflows/validate.yml)
@@ -47,17 +47,16 @@ Aucun compte, aucun cloud : tout se passe sur le réseau local.
 
 ## Installation
 
-### Via HACS
+### Via Marketplace
 
-[![Ouvrir votre instance Home Assistant et ajouter un dépôt au Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Didier57&repository=Neasmart&category=integration)
+[![Ouvrir le Marketplace dans votre instance Home Assistant.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start?domain=marketplace)
 
-1. Dans Home Assistant, ouvrez **HACS** puis **Intégrations**.
-2. Ouvrez le menu (trois points en haut à droite) puis
-   **Dépôts personnalisés**.
-3. Ajoutez l'URL `https://github.com/Didier57/Neasmart` avec la catégorie
-   **Integration**.
-4. Recherchez **Nea Smart** dans HACS et installez-le.
-5. Redémarrez Home Assistant.
+1. Dans Home Assistant, ouvrez **Paramètres** puis **Marketplace**.
+2. En haut à droite, sélectionnez **Ajouter depuis un lien**
+   (`Add from link`).
+3. Saisissez l'URL `https://github.com/Didier57/Neasmart` puis **Ajouter**.
+4. Ouvrez la fiche **Nea Smart** et sélectionnez **Installer**.
+5. Redémarrez Home Assistant si nécessaire.
 
 ### Manuellement
 

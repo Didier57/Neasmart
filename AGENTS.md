@@ -24,7 +24,7 @@ release is still expected.
 
 ## Project
 
-- Integration name: Nea Smart, HACS custom integration for Home Assistant.
+- Integration name: Nea Smart, Marketplace custom integration for Home Assistant.
 - Domain: `neasmart`. Source: `custom_components/neasmart/`.
 - Lint: Ruff (config in `pyproject.toml`). Run Ruff before committing.
 - Remote: `origin` -> https://github.com/Didier57/Neasmart.git (branch `main`).
