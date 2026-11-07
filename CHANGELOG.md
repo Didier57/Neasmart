@@ -4,6 +4,15 @@ Toutes les modifications notables de ce projet sont documentées dans ce
 fichier. Le format s'appuie sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [1.0.4] - 2026-11-07
+
+### Modifié
+
+- Documentation d'installation : les références à HACS sont remplacées par le
+  **Marketplace**, intégré à Home Assistant depuis la version 2026.11. Les
+  étapes passent par **Paramètres** → **Marketplace** → **Ajouter depuis un
+  lien**.
+
 ## [1.0.3] - 2026-10-28
 
 ### Corrigé
@@ -46,6 +55,7 @@ et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/).
 - Options : intervalle de scrutation et zones exposées.
 - Traductions française et anglaise.
 
+[1.0.4]: https://github.com/Didier57/Neasmart/releases/tag/v1.0.4
 [1.0.3]: https://github.com/Didier57/Neasmart/releases/tag/v1.0.3
 [1.0.2]: https://github.com/Didier57/Neasmart/releases/tag/v1.0.2
 [1.0.1]: https://github.com/Didier57/Neasmart/releases/tag/v1.0.1
