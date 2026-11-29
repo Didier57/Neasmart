@@ -109,7 +109,7 @@ class NeaSmartIODeviceBatterySensor(
         super().__init__(coordinator)
         self._io_nr = io_nr
         self._attr_unique_id = f"{entry.entry_id}_iodevice_{io_nr}_battery"
-        self._attr_device_info = zone_device_info(entry, zone)
+        self._attr_device_info = zone_device_info(coordinator.hass, entry, zone)
 
     @property
     def _battery(self) -> int | None:

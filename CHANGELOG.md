@@ -4,6 +4,15 @@ Toutes les modifications notables de ce projet sont documentées dans ce
 fichier. Le format s'appuie sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [1.1.1] - 2026-11-29
+
+### Corrigé
+
+- Capteur **Pile** (`binary_sensor`) : l'appel à `zone_device_info()` utilisait
+  l'ancienne signature, ce qui faisait échouer la mise en place de toute la
+  plateforme `binary_sensor` et rendait les capteurs binaires indisponibles.
+  L'appel utilise désormais `coordinator.hass`, comme les autres entités.
+
 ## [1.1.0] - 2026-11-29
 
 ### Ajouté
@@ -64,6 +73,7 @@ et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/).
 - Options : intervalle de scrutation et zones exposées.
 - Traductions française et anglaise.
 
+[1.1.1]: https://github.com/Didier57/Neasmart/releases/tag/v1.1.1
 [1.1.0]: https://github.com/Didier57/Neasmart/releases/tag/v1.1.0
 [1.0.4]: https://github.com/Didier57/Neasmart/releases/tag/v1.0.4
 [1.0.3]: https://github.com/Didier57/Neasmart/releases/tag/v1.0.3
