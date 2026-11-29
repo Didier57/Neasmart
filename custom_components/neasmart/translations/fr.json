@@ -151,6 +151,9 @@
       },
       "vacation_state": {
         "name": "Mode vacances"
+      },
+      "iodevice_battery": {
+        "name": "Pile"
       }
     },
     "switch": {

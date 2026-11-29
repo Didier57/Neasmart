@@ -4,6 +4,15 @@ Toutes les modifications notables de ce projet sont documentées dans ce
 fichier. Le format s'appuie sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [1.1.0] - 2026-11-29
+
+### Ajouté
+
+- `binary_sensor` diagnostic **Pile** par régulateur de pièce (`IODEVICE`). Il
+  passe à l'état actif lorsque `BATTERY` vaut `0` (vide) ou `1` (faible), et
+  reste inactif pour `2` (bonne). La correspondance entre `IODEVICE` et zone de
+  chauffe (`HEATAREA_NR`) est lue dans `static.xml` au démarrage.
+
 ## [1.0.4] - 2026-11-07
 
 ### Modifié
@@ -55,6 +64,7 @@ et le projet respecte le [versionnage sémantique](https://semver.org/lang/fr/).
 - Options : intervalle de scrutation et zones exposées.
 - Traductions française et anglaise.
 
+[1.1.0]: https://github.com/Didier57/Neasmart/releases/tag/v1.1.0
 [1.0.4]: https://github.com/Didier57/Neasmart/releases/tag/v1.0.4
 [1.0.3]: https://github.com/Didier57/Neasmart/releases/tag/v1.0.3
 [1.0.2]: https://github.com/Didier57/Neasmart/releases/tag/v1.0.2

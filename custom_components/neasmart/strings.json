@@ -151,6 +151,9 @@
       },
       "vacation_state": {
         "name": "Vacation mode"
+      },
+      "iodevice_battery": {
+        "name": "Battery"
       }
     },
     "switch": {

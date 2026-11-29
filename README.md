@@ -110,6 +110,7 @@ entités partagent ce nom, par exemple `sensor.cuisine_temperature_ambiante`.
 | Verrouillage enfants (`ISLOCKED`) | binary_sensor | lecture | Zone verrouillée |
 | Code de verrouillage requis | binary_sensor | lecture | Désactivé par défaut |
 | Capteur externe | binary_sensor | lecture | Désactivé par défaut |
+| Pile du régulateur (`IODEVICE/BATTERY`) | binary_sensor | lecture | Diagnostic : pile faible ou vide |
 
 ### Pour la base
 

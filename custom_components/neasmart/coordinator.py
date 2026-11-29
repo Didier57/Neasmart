@@ -71,6 +71,7 @@ class NeaSmartCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._enabled_zones = _parse_enabled_zones(
             entry.options.get(CONF_ENABLED_ZONES)
         )
+        self.io_devices: dict[int, int] = {}
 
     @staticmethod
     def _build_zones(entry: ConfigEntry) -> dict[int, Zone]:
@@ -103,6 +104,44 @@ class NeaSmartCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if not isinstance(relais, dict):
             return False
         return parse_int(relais.get("FUNCTION")) == 1
+
+    async def async_load_io_devices(self) -> None:
+        """Read ``static.xml`` once to map IO devices to their heat area.
+
+        ``dynamic.xml`` reports the battery level of every IO device but not
+        the heat area it belongs to, so the mapping is read from ``static.xml``
+        during setup.
+        """
+        try:
+            document = await self.client.async_get_static()
+        except (NeaSmartConnectionError, NeaSmartApiError) as err:
+            _LOGGER.warning("cannot read static.xml to map IO devices: %s", err)
+            return
+
+        device = document.get("device") or {}
+        raw_devices = device.get("IODEVICE") or []
+        if not isinstance(raw_devices, list):
+            return
+
+        io_devices: dict[int, int] = {}
+        for raw in raw_devices:
+            nr = parse_int(raw.get("NR"))
+            heatarea = parse_int(raw.get("HEATAREA_NR"))
+            if nr is None or heatarea is None:
+                continue
+            io_devices[nr] = heatarea
+        self.io_devices = io_devices
+
+    def io_device(self, nr: int) -> dict[str, Any] | None:
+        """Return the last dynamic data reported for an IO device."""
+        device = (self.data or {}).get("device") or {}
+        raw_devices = device.get("IODEVICE") or []
+        if not isinstance(raw_devices, list):
+            return None
+        for raw in raw_devices:
+            if parse_int(raw.get("NR")) == nr:
+                return raw
+        return None
 
     async def _async_update_data(self) -> dict[str, Any]:
         """Fetch ``dynamic.xml`` and return the device and zone sections."""
